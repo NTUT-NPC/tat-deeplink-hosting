@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "club.ntut.tattoo",
+      "sha256_cert_fingerprints": [
+        "0F:91:4F:D9:E7:B2:9C:18:56:01:D4:25:38:5D:89:A6:A8:62:70:D7:B6:58:52:2D:10:66:9C:85:13:DE:5B:94",
+        "EE:EC:A5:63:05:50:BE:5C:76:11:A7:95:47:0A:A3:D6:53:6D:C5:58:63:6A:A7:B4:2C:F5:71:6F:06:78:93:E7"
+      ]
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["G582M7KCHL.club.ntut.tattoo"],
+        "components": [{ "/": "/campus-map" }]
+      }
+    ]
+  }
+}

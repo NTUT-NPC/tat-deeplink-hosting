@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["G582M7KCHL.com.npc.tatFlutter"],
+        "components": [{ "/": "/campus-map" }]
+      }
+    ]
+  }
+}
