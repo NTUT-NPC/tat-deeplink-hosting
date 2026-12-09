@@ -13,18 +13,112 @@
   <meta property="og:locale" content="{{ogLocale}}">
   <meta property="og:locale:alternate" content="{{ogAlternateLocale}}">
   <style>
-    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-    main { max-inline-size: 32rem; margin: 3rem auto; padding-inline: 1rem; }
-    a { display: inline-flex; align-items: center; min-block-size: 44px; }
-    .open { border: 1px solid currentColor; border-radius: .5rem; padding-inline: 1rem; }
+    :root {
+      color-scheme: light dark;
+      --md-sys-font-family: Roboto, system-ui, sans-serif;
+      font-family: var(--md-sys-font-family);
+      --md-sys-color-surface: #fef7ff;
+      --md-sys-color-surface-container-high: #ece6f0;
+      --md-sys-color-on-surface: #1d1b20;
+      --md-sys-color-on-surface-variant: #49454f;
+      --md-sys-color-primary: #6750a4;
+      --md-sys-color-on-primary: #fff;
+      --md-sys-color-outline: #79747e;
+      --md-sys-shape-corner-extra-large: 1.75rem;
+      --md-sys-shape-corner-full: 9999px;
+      --md-sys-typescale-headline-small: 400 1.5rem/2rem;
+      --md-sys-typescale-body-medium: 400 .875rem/1.25rem;
+      --md-sys-typescale-label-large: 500 .875rem/1.25rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --md-sys-color-surface: #141218;
+        --md-sys-color-surface-container-high: #2b2930;
+        --md-sys-color-on-surface: #e6e0e9;
+        --md-sys-color-on-surface-variant: #cac4d0;
+        --md-sys-color-primary: #d0bcff;
+        --md-sys-color-on-primary: #381e72;
+        --md-sys-color-outline: #938f99;
+      }
+    }
+    body {
+      box-sizing: border-box;
+      min-block-size: 100vh;
+      min-block-size: 100dvh;
+      margin: 0;
+      padding: 1rem;
+      display: grid;
+      place-items: center;
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+    }
+    main {
+      box-sizing: border-box;
+      inline-size: min(100%, 26rem);
+      padding: 1.5rem;
+      border-radius: var(--md-sys-shape-corner-extra-large);
+      background: var(--md-sys-color-surface-container-high);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .icon {
+      display: block;
+      margin: 0 auto .75rem;
+      color: var(--md-sys-color-primary);
+    }
+    h1 {
+      margin: 0;
+      font: var(--md-sys-typescale-headline-small) var(--md-sys-font-family);
+    }
+    p {
+      margin: .75rem 0 0;
+      color: var(--md-sys-color-on-surface-variant);
+      font: var(--md-sys-typescale-body-medium) var(--md-sys-font-family);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .5rem;
+      margin-block-start: 1.5rem;
+    }
+    .actions a {
+      display: inline-grid;
+      place-items: center;
+      min-block-size: 3rem;
+      box-sizing: border-box;
+      padding: .375rem 1.5rem;
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: var(--md-sys-shape-corner-full);
+      color: var(--md-sys-color-primary);
+      font: var(--md-sys-typescale-label-large) var(--md-sys-font-family);
+      text-decoration: none;
+    }
+    .actions .open {
+      border-color: transparent;
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+    .actions a:hover {
+      text-decoration: underline;
+    }
+    .actions a:focus-visible {
+      outline: 2px solid var(--md-sys-color-primary);
+      outline-offset: 3px;
+    }
   </style>
 </head>
 <body>
   <main>
+    <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7ZM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7Z"/>
+    </svg>
     <h1>{{title}}</h1>
     <p>{{description}}</p>
-    <p><a class="open" href="{{openUrl}}">{{title}}</a></p>
-    <p><a href="{{downloadUrl}}">{{downloadLabel}}</a></p>
+    <div class="actions">
+      <a class="open" href="{{openUrl}}">{{title}}</a>
+      <a href="{{downloadUrl}}">{{downloadLabel}}</a>
+    </div>
   </main>
 </body>
 </html>
