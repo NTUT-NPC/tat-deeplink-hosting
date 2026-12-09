@@ -34,14 +34,14 @@ for (const [flavor, host, app, download, android, ios] of [
     assert.equal(redirect.status, 302);
     const location = new URL(redirect.headers.get('location'));
     assert.equal(location.origin, 'https://ntut.app');
-    assert.equal(location.pathname, `/open-app/${flavor}${original.pathname}`);
+    assert.equal(location.pathname, `/open/${app.toLowerCase()}${original.pathname}`);
     assert.equal(location.search, original.search);
 
     const landing = request(location);
     assert.equal(landing.status, 200);
     assert.match(landing.headers.get('content-type'), /^text\/html/);
     const html = await landing.text();
-    assert.ok(html.includes(`<a href="${download}">Download ${app}</a>`));
+    assert.equal((html.match(/<a /g) ?? []).length, 1);
     const href = html.match(new RegExp(`href="([^"]+)">Open in ${app}</a>`))[1];
     const open = new URL(href.replaceAll('&amp;', '&'));
     assert.equal(open.origin, origin);
@@ -58,7 +58,7 @@ for (const [flavor, host, app, download, android, ios] of [
       const redirect = request(`${origin}${path}`);
       assert.equal(redirect.status, 302);
       const location = redirect.headers.get('location');
-      assert.equal(location, `https://ntut.app/open-app/${flavor}${path}`);
+      assert.equal(location, `https://ntut.app/open/${app.toLowerCase()}${path === '/' ? '' : path}`);
       const html = await request(location).text();
       const href = html.match(new RegExp(`href="([^"]+)">Open in ${app}</a>`))[1];
       const open = new URL(href);
@@ -82,15 +82,15 @@ for (const [flavor, host, app, download, android, ios] of [
 }
 
 test('landing copy and Open Graph metadata follow the preferred supported language', async () => {
-  for (const [flavor, host, app] of [
-    ['staging', 'tattoo.ntut.app', 'Tattoo'],
-    ['production', 'tat.ntut.app', 'TAT'],
+  for (const [host, app] of [
+    ['tattoo.ntut.app', 'Tattoo'],
+    ['tat.ntut.app', 'TAT'],
   ]) {
-    const url = `https://ntut.app/open-app/${flavor}/campus-map?space=A1T_1F.1&room=101`;
-    for (const [requested, lang, ogLocale, title, download] of [
-      ['', 'zh-TW', 'zh_TW', `在 ${app} 中開啟`, `下載 ${app}`],
-      ['en-US;q=0.5, zh-Hant;q=0.9', 'zh-TW', 'zh_TW', `在 ${app} 中開啟`, `下載 ${app}`],
-      ['zh-TW;q=0, en-GB;q=0.8', 'en-US', 'en_US', `Open in ${app}`, `Download ${app}`],
+    const url = `https://ntut.app/open/${app.toLowerCase()}/campus-map?space=A1T_1F.1&room=101`;
+    for (const [requested, lang, ogLocale, title] of [
+      ['', 'zh-TW', 'zh_TW', `在 ${app} 中開啟`],
+      ['en-US;q=0.5, zh-Hant;q=0.9', 'zh-TW', 'zh_TW', `在 ${app} 中開啟`],
+      ['zh-TW;q=0, en-GB;q=0.8', 'en-US', 'en_US', `Open in ${app}`],
     ]) {
       const response = request(url, 'GET', requested);
       assert.equal(response.headers.get('content-language'), lang);
@@ -99,7 +99,7 @@ test('landing copy and Open Graph metadata follow the preferred supported langua
       for (const expected of [
         `<html lang="${lang}"`,
         `<h1>${title}</h1>`,
-        `>${download}</a>`,
+        `>${title}</a>`,
         `<meta property="og:title" content="${title}">`,
         `<meta property="og:locale" content="${ogLocale}">`,
         `<meta property="og:url" content="https://${host}/campus-map?space=A1T_1F.1&amp;room=101">`,
@@ -111,6 +111,6 @@ test('landing copy and Open Graph metadata follow the preferred supported langua
 });
 
 test('unknown landing paths and unknown hosts are not handled', () => {
-  assert.equal(request('https://ntut.app/open-app/unknown/').status, 404);
+  assert.equal(request('https://ntut.app/open/unknown').status, 404);
   assert.equal(request('https://example.com/campus-map').status, 404);
 });

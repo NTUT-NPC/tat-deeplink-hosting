@@ -4,11 +4,11 @@ import stagingIos from './staging/apple-app-site-association.json' with { type: 
 import productionAndroid from './production/assetlinks.json' with { type: 'json' };
 import productionIos from './production/apple-app-site-association.json' with { type: 'json' };
 
-const landingBase = 'https://ntut.app/open-app/';
+const landingBase = 'https://ntut.app/open/';
 const fallbackParameter = '_web_fallback';
 const apps = [
   {
-    flavor: 'staging',
+    slug: 'tattoo',
     name: 'Tattoo',
     host: 'tattoo.ntut.app',
     android: stagingAndroid,
@@ -16,7 +16,7 @@ const apps = [
     download: 'https://ntut.app/beta',
   },
   {
-    flavor: 'production',
+    slug: 'tat',
     name: 'TAT',
     host: 'tat.ntut.app',
     android: productionAndroid,
@@ -29,15 +29,13 @@ const locales = {
   'zh-TW': {
     ogLocale: 'zh_TW',
     title: (app) => `在 ${app} 中開啟`,
-    description: '在應用程式中開啟此連結。如果尚未安裝，可以先下載。',
-    downloadLabel: (app) => `下載 ${app}`,
+    description: '在應用程式中開啟此連結。若無法開啟，將前往下載頁面。',
     imageAlt: 'TAT標誌',
   },
   'en-US': {
     ogLocale: 'en_US',
     title: (app) => `Open in ${app}`,
-    description: 'Continue in the app, or download it if you don’t have it installed.',
-    downloadLabel: (app) => `Download ${app}`,
+    description: 'Open this link in the app. If it doesn’t open, you’ll go to the download page.',
     imageAlt: 'TAT logo',
   },
 };
@@ -75,13 +73,11 @@ function landingPage(app, pathname, search, request) {
     lang,
     title: messages.title(app.name),
     description: messages.description,
-    downloadLabel: messages.downloadLabel(app.name),
     imageAlt: messages.imageAlt,
     ogLocale: messages.ogLocale,
     ogAlternateLocale: locales[lang === 'zh-TW' ? 'en-US' : 'zh-TW'].ogLocale,
     canonicalUrl,
     openUrl: link.href,
-    downloadUrl: app.download,
   };
   const html = request.method === 'HEAD'
     ? null
@@ -98,17 +94,17 @@ function landingPage(app, pathname, search, request) {
 }
 
 const appLinks = new Map(apps.map((app) => [app.host, app]));
-const appsByFlavor = new Map(apps.map((app) => [app.flavor, app]));
+const appsBySlug = new Map(apps.map((app) => [app.slug, app]));
 
 export default {
   fetch(request) {
     const url = new URL(request.url);
     const { hostname, pathname } = url;
     if (hostname === 'ntut.app') {
-      const match = /^\/open-app\/([^/]+)(\/.*)$/.exec(pathname);
-      const app = match && appsByFlavor.get(match[1]);
+      const match = /^\/open\/([^/]+)(\/.*)?$/.exec(pathname);
+      const app = match && appsBySlug.get(match[1]);
       if (!app) return new Response(null, { status: 404 });
-      return landingPage(app, match[2], url.search, request);
+      return landingPage(app, match[2] ?? '/', url.search, request);
     }
 
     const app = appLinks.get(hostname);
@@ -127,8 +123,8 @@ export default {
       return Response.redirect(app.download, 302);
     }
 
-    const landing = new URL(app.flavor, landingBase);
-    landing.pathname += pathname;
+    const landing = new URL(app.slug, landingBase);
+    if (pathname !== '/') landing.pathname += pathname;
     landing.search = url.search;
     return Response.redirect(landing, 302);
   },

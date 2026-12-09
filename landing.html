@@ -75,34 +75,23 @@
       color: var(--md-sys-color-on-surface-variant);
       font: var(--md-sys-typescale-body-medium) var(--md-sys-font-family);
     }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: .5rem;
-      margin-block-start: 1.5rem;
-    }
-    .actions a {
+    .open {
       display: inline-grid;
       place-items: center;
       min-block-size: 3rem;
       box-sizing: border-box;
       padding: .375rem 1.5rem;
-      border: 1px solid var(--md-sys-color-outline);
+      margin-block-start: 1.5rem;
       border-radius: var(--md-sys-shape-corner-full);
-      color: var(--md-sys-color-primary);
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
       font: var(--md-sys-typescale-label-large) var(--md-sys-font-family);
       text-decoration: none;
     }
-    .actions .open {
-      border-color: transparent;
-      background: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
-    }
-    .actions a:hover {
+    .open:hover {
       text-decoration: underline;
     }
-    .actions a:focus-visible {
+    .open:focus-visible {
       outline: 2px solid var(--md-sys-color-primary);
       outline-offset: 3px;
     }
@@ -115,10 +104,7 @@
     </svg>
     <h1>{{title}}</h1>
     <p>{{description}}</p>
-    <div class="actions">
-      <a class="open" href="{{openUrl}}">{{title}}</a>
-      <a href="{{downloadUrl}}">{{downloadLabel}}</a>
-    </div>
+    <a class="open" href="{{openUrl}}">{{title}}</a>
   </main>
 </body>
 </html>
