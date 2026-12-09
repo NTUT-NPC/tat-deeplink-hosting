@@ -11,3 +11,7 @@ custom_domain = true
 [[routes]]
 pattern = "tat.ntut.app"
 custom_domain = true
+
+[[routes]]
+pattern = "https://ntut.app/open-app/*"
+zone_name = "ntut.app"

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{lang}}" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{canonicalUrl}}">
+  <meta property="og:image" content="https://ntut.app/assets/logo.webp">
+  <meta property="og:image:alt" content="{{imageAlt}}">
+  <meta property="og:locale" content="{{ogLocale}}">
+  <meta property="og:locale:alternate" content="{{ogAlternateLocale}}">
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    main { max-inline-size: 32rem; margin: 3rem auto; padding-inline: 1rem; }
+    a { display: inline-flex; align-items: center; min-block-size: 44px; }
+    .open { border: 1px solid currentColor; border-radius: .5rem; padding-inline: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>{{title}}</h1>
+    <p>{{description}}</p>
+    <p><a class="open" href="{{openUrl}}">{{title}}</a></p>
+    <p><a href="{{downloadUrl}}">{{downloadLabel}}</a></p>
+  </main>
+</body>
+</html>
