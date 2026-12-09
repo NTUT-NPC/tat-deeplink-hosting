@@ -29,12 +29,14 @@ const locales = {
   'zh-TW': {
     ogLocale: 'zh_TW',
     title: (app) => `在 ${app} 中開啟`,
+    openLabel: (app) => `在 ${app} 中開啟 / 下載`,
     description: '在應用程式中開啟此連結。若無法開啟，將前往下載頁面。',
     imageAlt: 'TAT標誌',
   },
   'en-US': {
     ogLocale: 'en_US',
     title: (app) => `Open in ${app}`,
+    openLabel: (app) => `Open ${app} / Download`,
     description: 'Open this link in the app. If it doesn’t open, you’ll go to the download page.',
     imageAlt: 'TAT logo',
   },
@@ -69,9 +71,11 @@ function landingPage(app, pathname, search, request) {
   const canonicalUrl = link.href;
   // If the OS leaves the second tap in the browser, go to downloads without looping.
   link.searchParams.set(fallbackParameter, 'download');
+  const title = messages.title(app.name);
   const values = {
     lang,
-    title: messages.title(app.name),
+    title,
+    openLabel: messages.openLabel(app.name),
     description: messages.description,
     imageAlt: messages.imageAlt,
     ogLocale: messages.ogLocale,

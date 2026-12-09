@@ -42,7 +42,7 @@ for (const [flavor, host, app, download, android, ios] of [
     assert.match(landing.headers.get('content-type'), /^text\/html/);
     const html = await landing.text();
     assert.equal((html.match(/<a /g) ?? []).length, 1);
-    const href = html.match(new RegExp(`href="([^"]+)">Open in ${app}</a>`))[1];
+    const href = html.match(/<a class="open" href="([^"]+)">/)[1];
     const open = new URL(href.replaceAll('&amp;', '&'));
     assert.equal(open.origin, origin);
     assert.equal(open.pathname, original.pathname);
@@ -60,7 +60,7 @@ for (const [flavor, host, app, download, android, ios] of [
       const location = redirect.headers.get('location');
       assert.equal(location, `https://ntut.app/open/${app.toLowerCase()}${path === '/' ? '' : path}`);
       const html = await request(location).text();
-      const href = html.match(new RegExp(`href="([^"]+)">Open in ${app}</a>`))[1];
+      const href = html.match(/<a class="open" href="([^"]+)">/)[1];
       const open = new URL(href);
       assert.equal(open.origin, origin);
       assert.equal(open.pathname, path);
@@ -99,7 +99,7 @@ test('landing copy and Open Graph metadata follow the preferred supported langua
       for (const expected of [
         `<html lang="${lang}"`,
         `<h1>${title}</h1>`,
-        `>${title}</a>`,
+        `>${lang === 'zh-TW' ? `${title} / 下載` : `Open ${app} / Download`}</a>`,
         `<meta property="og:title" content="${title}">`,
         `<meta property="og:locale" content="${ogLocale}">`,
         `<meta property="og:url" content="https://${host}/campus-map?space=A1T_1F.1&amp;room=101">`,
